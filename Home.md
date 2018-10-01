@@ -89,4 +89,14 @@ interface Sessions {
 
 ## Используемые технологии
 
+### Backend
+
+* БД - Mongo
+* Boost
+* Nginx
+
+### Frontend
+
+* Qt + QML
+
 ## Инструкция сборки
