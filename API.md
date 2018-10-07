@@ -29,9 +29,7 @@
 ```json
 {
 	"id": "useridstring",
-	"nickname": "ImechkoFamiliya",
-	"email": "email@example.com",
-	"token": "token_string",
+	"token": "token_string"
 }
 ```
 
