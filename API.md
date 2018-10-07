@@ -28,6 +28,7 @@
 
 ```json
 {
+	"id": "useridstring",
 	"nickname": "ImechkoFamiliya",
 	"email": "email@example.com",
 	"token": "token_string",
@@ -58,6 +59,7 @@
 
 ```json
 {
+	"id": "useridstring",
 	"nickname": "ImechkoFamiliya",
 	"email": "email@exapmle.com",
 	"token": "token_stirng"
@@ -112,12 +114,128 @@
 
 #### POST `/quest.create`
 
+>multipart/form-data
+
+```typescript
+interface Request {
+	title: string;
+	description: string;
+	image: File;
+}
+```
+
+```typescript
+interface ResponseOK {
+	id: string;
+	title: string;
+	description: string;
+	imagePath: string;
+	firstCardId: string | null;
+	authorId: string;
+}
+```
+
+```typescript
+interface ResponceError {
+	code: string;
+	message: string;
+}
+```
+
 #### POST `/quest.delete`
+
+```typescript
+interface Request {
+	id: string;
+}
+```
+
+```typescript
+interface ResponceOK {}
+```
+
+```typescript
+interface ResponceError {
+	code: string;
+	message: string;
+}
+```
 
 #### POST `/quest.edit`
 
-#### GET `/quest.get`
+```typescript
+interface Request {
+	id: string;
+	title: string; // new title
+	description: string; // new description
+}
+```
+
+```typescript
+interface ResponseOK {}
+```
+
+#### POST `/quest.edit_image`
+
+> multipart/form-data
+
+```typescript
+interface Request {
+	id: string;
+	image: File;
+}
+```
+
+```typescript
+interface ResponseOK {
+	imagePath: string;
+}
+```
+
+#### GET `/quest.detail`
+
+> query params
+
+```typescript
+interface Requst {
+	id: string;
+}
+```
+
+```typescript
+interface ResponseOK {
+	id: string;
+	text: string;
+	description: string;
+	imagePath: string;
+	firstCardId: string | null;
+	authorId: string | null;
+}
+```
 
 #### GET `/quest.list`
 
-#### GET `/quest.list_own`
+ > query params
+
+```typescript
+interface Request {
+	page: number;
+	limit: number; // Max - 20
+	authorId?: string;
+	authorNickname?: string;
+	asc?: boolean; // Если true, то от старых к новым 
+}
+```
+
+```typescript
+interface QuestShort {
+	id: string;
+	title: string;
+	description: string;
+}
+
+interface ResponseOK {
+	quests: Array<QuestShort>;
+	hasMore: boolean;
+}
+```
