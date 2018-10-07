@@ -2,8 +2,8 @@
 
 ## Содержание
 
-* [User](#User)
-* [Quest](#Quest)
+* [User](#user)
+* [Quest](#quest)
 * Card
 * Scoreboard
 
