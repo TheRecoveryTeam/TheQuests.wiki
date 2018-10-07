@@ -29,7 +29,8 @@
 ```json
 {
 	"id": "useridstring",
-	"token": "token_string"
+	"token": "token_string",
+	"expires": "20-19-1999"
 }
 ```
 
