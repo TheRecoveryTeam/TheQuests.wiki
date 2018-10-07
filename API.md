@@ -3,7 +3,7 @@
 ## Содержание
 
 * [User](#User)
-* Quest
+* [Quest](#Quest)
 * Card
 * Scoreboard
 
@@ -104,3 +104,17 @@
 	"message": "error message"
 }
 ```
+
+## Quest
+
+#### POST `/quest.create`
+
+#### POST `/quest.delete`
+
+#### POST `/quest.edit`
+
+#### GET `/quest.get`
+
+#### GET `/quest.list`
+
+#### GET `/quest.list_own`
