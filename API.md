@@ -241,12 +241,92 @@ interface ResponseOK {
 
 ## Card
 
-#### POST `/card.upsert`
+#### POST `/card.edit`
+
+```typescript
+// TODO: или Upsert?
+interface Request {
+	// null if create new card
+	id: string | null;
+	questId: string;
+	title: string;
+	description?: string;
+	type: 'choose' | 'input' | 'finish';
+}
+
+```
+
+```typescript
+interface ResponseOK {
+	id: string;
+}
+```
 
 #### POST `/card.delete`
 
+```typescript
+interface Request {
+	id: string;
+}
+```
+
+```typescript
+interface ResponseOK {}
+```
+
+#### POST `/card.image_upload`
+
+> multipart/form-data
+
+```typescript
+interface Request {
+	id: string
+	image: File;
+}
+```
+
+```typescript
+interface ResponseOK {
+	imagePath: string;
+}
+```
+
 #### GET `/card.get`
+
+> qyery params
+
+```typescript
+interface Request {
+	id: string;
+}
+```
+
+```typescript
+interface Response {
+	title: string;
+	imagePath: string;
+	description?: string;
+	variants?: Array<string>;
+	type: 'choose' | 'input' | 'finish';
+}
+```
 
 #### GET `/card.list`
 
+> quesry params
+
+```typescript
+interface Request {
+	questId: string;
+}
+```
+
+```typescript
+interface ResponseOK {
+	Cards
+}
+```
+
 #### POST `/card.links_upsert`
+
+#### POST `/card.do_answer`
