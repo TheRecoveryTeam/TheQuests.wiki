@@ -3,7 +3,7 @@
 * [Условности](#условности)
 * [User](#user)
 * [Quest](#quest)
-* Card
+* [Card](#card)
 * Scoreboard
 
 ## Условности
@@ -238,3 +238,15 @@ interface ResponseOK {
 	hasMore: boolean;
 }
 ```
+
+## Card
+
+#### POST `/card.upsert`
+
+#### POST `/card.delete`
+
+#### GET `/card.get`
+
+#### GET `/card.list`
+
+#### POST `/card.links_upsert`
