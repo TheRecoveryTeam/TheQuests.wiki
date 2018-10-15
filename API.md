@@ -109,6 +109,25 @@
 }
 ```
 
+#### POST `/user.password_edit`
+
+##### Request
+
+```json
+{
+	"password": "example123",
+	"newPassword": "example321New"
+}
+```
+
+##### Response OK :green_apple:
+
+```json
+{
+	"token": "example123token"
+}
+```
+
 ## Quest
 
 #### POST `/quest.create`
@@ -130,7 +149,8 @@ interface ResponseOK {
 	description: string;
 	imagePath: string;
 	firstCardId: string | null;
-	authorId: string;
+	authorNickname: string;
+	playerCount: number;
 }
 ```
 
@@ -196,7 +216,7 @@ interface ResponseOK {
 > query params
 
 ```typescript
-interface Requst {
+interface Request {
 	id: string;
 }
 ```
@@ -204,11 +224,13 @@ interface Requst {
 ```typescript
 interface ResponseOK {
 	id: string;
-	text: string;
+	title: string;
 	description: string;
 	imagePath: string;
-	firstCardId: string | null;
-	authorId: string | null;
+	currCardId: string | null; // Если квест завершен, то Id первой карточки
+	authorNickname: string | null;
+	playerCount: number;
+	stage?: 'progress' | 'end';
 }
 ```
 
@@ -221,8 +243,8 @@ interface Request {
 	page: number;
 	limit: number; // Max - 20
 	authorId?: string;
-	authorNickname?: string;
-	asc?: boolean; // Если true, то от старых к новым 
+	asc?: boolean; // Если true, то от старых к новым
+	stage?: 'progress' | 'end'; // Если не указано, то данный фильтр не применяется
 }
 ```
 
@@ -231,6 +253,9 @@ interface QuestShort {
 	id: string;
 	title: string;
 	description: string;
+	authorNickname: string;
+	playerCount: number;
+	imagePath?: string;
 }
 
 interface ResponseOK {
@@ -243,10 +268,74 @@ interface ResponseOK {
 
 #### POST `/card.upsert`
 
+// TODO
+
 #### POST `/card.delete`
+
+// TODO
 
 #### GET `/card.get`
 
+> query params
+
+```typescript
+interface Resquest {
+	cardId: string;
+}
+
+interface ResponseOK {
+	id: string;
+	questId: string;
+	title: string;
+	imagePath?: string;
+	description?: string;
+	links?: {
+		[answer: string] : {
+			[resourse: string]: number;
+		};
+	};
+	type: 'choose' | 'input' | 'finish';
+}
+```
+
+#### POST `/card.do_answer`
+
+```typescript
+interface Request {
+	cardId: string;
+	answer: string;
+}
+
+interface ResponseOK {
+	nextCardId: stirng | null;
+	resources: {
+		// значение текущего ресурса
+		[resourceName: string]: number;
+	}
+}
+```
+
 #### GET `/card.list`
 
+> query params
+
+```typescript
+interface Request {
+	questId: string;
+}
+
+interface CardShort {
+	id: stirng;
+	title: string;
+	description?: string;
+	imagePath?: string;
+}
+
+interface ResponseOK {
+	cards: Array<CardShort>;
+}
+```
+
 #### POST `/card.links_upsert`
+
+// TODO
