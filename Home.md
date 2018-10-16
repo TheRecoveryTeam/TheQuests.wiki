@@ -26,7 +26,9 @@
 
 ### Backend
 
-* БД - Mongo
+* MongoDB
+* Mongocxx
+* Microsoft/cpprestsdk
 * Boost
 * Nginx
 
