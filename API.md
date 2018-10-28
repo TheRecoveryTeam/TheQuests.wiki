@@ -161,7 +161,7 @@ interface ResponceError {
 }
 ```
 
-#### POST `/quest.delete`
+#### POST `/quest.destroy`
 
 ```typescript
 interface Request {
