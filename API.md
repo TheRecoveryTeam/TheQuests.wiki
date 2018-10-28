@@ -286,6 +286,9 @@ interface ResponseOK {
 
 ## Card
 
+#### POST `/card.add`
+// TODO
+
 #### POST `/card.edit`
 
 ```typescript
@@ -309,7 +312,7 @@ interface ResponseOK {
 
 // TODO
 
-#### POST `/card.delete`
+#### POST `/card.remove`
 
 // TODO
 
