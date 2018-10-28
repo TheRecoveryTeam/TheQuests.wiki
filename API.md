@@ -234,6 +234,26 @@ interface ResponseOK {
 }
 ```
 
+#### GET `/quest.resources`
+
+> query params
+
+```typescript
+interface Request {
+	questId: string;
+}
+
+interface ResourceItem {
+	type: number; // enum
+	value: number;
+}
+
+// Возвращает ресурсы текущего пользователя по данному квесту. Если квест еще не начат, то начальные ресурсы.
+interface ResponseOK {
+	resources: Array<ResourceItem>
+}
+```
+
 #### GET `/quest.list`
 
  > query params
@@ -309,9 +329,8 @@ interface ResponseOK {
 	imagePath?: string;
 	description?: string;
 	links?: {
-		[answer: string] : {
-			[resourse: string]: number;
-		};
+		// ResourceItem см. в GET /quest.resources
+		[answer: string] : Array<ResourceItem>;
 	};
 	type: 'choose' | 'input' | 'finish';
 }
@@ -327,10 +346,8 @@ interface Request {
 
 interface ResponseOK {
 	nextCardId: stirng | null;
-	resources: {
-		// значение текущего ресурса
-		[resourceName: string]: number;
-	}
+	// ResourceItem см. в GET /quest.resources
+	resources: Array<ResourceItem>;
 }
 ```
 
