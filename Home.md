@@ -4,6 +4,7 @@
 * [Прототип](#Прототип)
 * [Распределение обязанностей](#Распределение-обязанностей)
 * [Используемые технологии](#Используемые-технологии)
+* [UML](#UML)
 * [Инструкция сборки](#Инструкция-сборки)
 
 ***
@@ -42,5 +43,11 @@ https://www.figma.com/file/WdZ6XrUvVO2F99Fi4aVPjXjs/The-Quests?node-id=0%3A1
 ### Frontend
 
 * Qt + QML
+
+## UML
+
+Посмотреть можно здесь:
+
+https://drive.google.com/file/d/1Xs3qVtcpopwf_My1KMmQknqWWNWqe53Q/view?usp=sharing
 
 ## Инструкция сборки
