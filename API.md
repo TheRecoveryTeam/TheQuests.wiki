@@ -240,11 +240,11 @@ interface ResponseOK {
 
 ```typescript
 interface Request {
-	questId: string;
+	id: string;
 }
 
 interface ResourceItem {
-	type: number; // enum
+	name: string;
 	value: number;
 }
 
@@ -321,8 +321,8 @@ interface ResponseOK {
 > query params
 
 ```typescript
-interface Resquest {
-	cardId: string;
+interface Request {
+	id: string;
 }
 
 interface ResponseOK {
@@ -343,7 +343,7 @@ interface ResponseOK {
 
 ```typescript
 interface Request {
-	cardId: string;
+	id: string;
 	answer: string;
 }
 
