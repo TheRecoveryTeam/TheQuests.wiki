@@ -245,7 +245,6 @@ interface Request {
 
 interface ResourceItem {
 	name: string;
-	value: number;
 }
 
 // Возвращает ресурсы текущего пользователя по данному квесту. Если квест еще не начат, то начальные ресурсы.
