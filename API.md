@@ -53,8 +53,8 @@ interface Request {
 }
 ```
 
-В случае, если такой email занят, возвращается 201 :green_apple:
-Если такой email отсутствует в базе, возвращается 404 :apple:
+* В случае, если такой email занят, возвращается 201 :green_apple:
+* Если такой email отсутствует в базе, возвращается 404 :apple:
 
 #### GET `/user.find_nickname`
 
@@ -66,8 +66,8 @@ interface Request {
 }
 ```
 
-В случае, если такой nickname занят, возвращается 201 :green_apple:
-Если такой nickname отсутствует в базе, возвращается 404 :apple:
+* В случае, если такой nickname занят, возвращается 201 :green_apple:
+* Если такой nickname отсутствует в базе, возвращается 404 :apple:
 
 #### POST `/user.login`
 
