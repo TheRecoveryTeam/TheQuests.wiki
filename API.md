@@ -310,10 +310,7 @@ interface ResponseOK {
 	title: string;
 	imagePath?: string;
 	description?: string;
-	links?: {
-		// ResourceItem см. в GET /quest.resources
-		[answer: string] : Array<ResourceItem>;
-	};
+	links?: Array<{[answer: string] : CardLinkId}>
 	type: 'choose' | 'input' | 'finish';
 }
 ```
@@ -327,9 +324,8 @@ interface Request {
 }
 
 interface ResponseOK {
-	nextCardId: stirng | null;
-	// ResourceItem см. в GET /quest.resources
-	resources: Array<ResourceItem>;
+	nextCardId: string | null;
+	resources: Array<{[resourceName: string] : number}>;
 }
 ```
 
