@@ -14,64 +14,54 @@
 
 #### POST `/user.create`
 
+**Как осуществляется регистрация пользователя**
+
+Первым запросом идет `/user.create` c нижеописанными данными, в ответ возвращается id пользователя. Поскольку `nickname` осуствует, нужно его задать, отправив запрос `/user.edit`, задав `nickname`;
+
 ##### Request
 
-```json
-{
-	"nickname": "ImechkoFamiliya",
-	"email": "email@example.com",
-	"password": "qwerty123"
+```typescript
+interface UserCreateRequest {
+	email: string;
+	password: string;
 }
-```
 
-##### Response OK :green_apple:
-
-```json
-{
-	"id": "useridstring",
-	"token": "token_string",
-	"expires": "20-19-1999"
+interface UserCreateResponseSuccess {
+	id: string;
+	token: string;
 }
-```
 
-##### Response 400 :apple:
-
-```json
-{
-	"code": "ERROR_CODE",
-	"message": "Error message"
+// Интерфейс ошибок
+// Если ошибки в данном поле нет, то это значит, что оно было заполнено корректно
+// Если какая-то неизвестная ошибка, то отдается пустой объект ошибки, а на фронте что-то отобразиться логичное должно
+interface UserCreateResponse400 {
+	// если на бэк отпралены пустые поля, то достаточно вернуть INCORRECT код 
+	emailError?: 'INCORRECT' | 'ALREADY_TAKEN';
+	passwordError?: 'INCORRECT';
 }
 ```
 
 #### POST `/user.login`
 
-##### Requset
-
-```json
-{
-	"email": "email@example.com",
-	"password": "qwerty123"
+```typescript
+interface UserLoginRequest {
+	email: string;
+	password: string;
 }
-```
 
-##### Response OK :green_apple:
-
-```json
-{
-	"id": "useridstring",
-	"nickname": "ImechkoFamiliya",
-	"email": "email@exapmle.com",
-	"token": "token_stirng"
+interface UserLoginReponseSuccess {
+	id: string;
+	email: string;
+	nickname: string;
+	token: string;
 }
-```
 
-##### Response 400 :apple:
-
-```json
-{
-	"code": "ERROR_CODE",
-	"message": "error message",
+// Интерфейс ошибок
+interface UserLoginResponse400 {
+	// Если неверный логин или пароль
+	passwordError?: 'INCRORRECT_CREDENTIALS';
 }
+
 ```
 
 #### POST `/user.logout`
@@ -84,28 +74,18 @@
 
 ##### Request
 
-```json
-{
-	"email": "new.email@example.com",
-	"nickname": "NewImechkoFamiliya",
+```typescript
+interface UserEditRequest {
+	nickanme: string;
 }
-```
 
-##### Response OK :green_apple:
-
-```json
-{
-	"email": "new.email@example.com",
-	"nickname": "NewImechkoFamiliya",
+// Поскольку фронт знает, какие данные отправлял, то в ответ достаточно отправить пустое тело ответа с кодом 201, это будет означать, что заданный nickname успешно записан
+interface UserEditResponseSuccess {
+	// empty	
 }
-```
 
-##### Response 400 :apple:
-
-```json
-{
-	"code": "ERROR_CODES",
-	"message": "error message"
+interface UserEditResponseError400 {
+	nicknameError?: 'INCORRECT' | 'ALREADY_TAKEN'
 }
 ```
 
