@@ -24,6 +24,7 @@
 interface UserCreateRequest {
 	email: string;
 	password: string;
+	nickname: string;
 }
 
 interface UserCreateResponseSuccess {
@@ -37,9 +38,36 @@ interface UserCreateResponseSuccess {
 interface UserCreateResponse400 {
 	// если на бэк отпралены пустые поля, то достаточно вернуть INCORRECT код 
 	emailError?: 'INCORRECT' | 'ALREADY_TAKEN';
+	nickname?: 'INCORRECT' | 'ALREADY_TAKEN';
 	passwordError?: 'INCORRECT';
 }
 ```
+
+#### GET `/user.find_email`
+
+> query params
+
+```typescript
+interface Request {
+	email: string;
+}
+```
+
+В случае, если такой email занят, возвращается 201 :green_apple:
+Если такой email отсутствует в базе, возвращается 404 :apple:
+
+#### GET `/user.find_nickname`
+
+> query params
+
+```typescript
+interface Request {
+	nickname: string;
+}
+```
+
+В случае, если такой nickname занят, возвращается 201 :green_apple:
+Если такой nickname отсутствует в базе, возвращается 404 :apple:
 
 #### POST `/user.login`
 
@@ -312,7 +340,7 @@ interface ResponseOK {
 	title: string;
 	imagePath?: string;
 	description?: string;
-	links?: Array<{[answer: string] : CardLinkId}>
+	links?: Array<string>; // массив ответов
 	type: 'choose' | 'input' | 'finish';
 }
 ```
@@ -327,7 +355,10 @@ interface Request {
 
 interface ResponseOK {
 	nextCardId: string | null;
-	resources: Array<{[resourceName: string] : number}>;
+	resources: Array<{
+		answer: string;
+		value: number;
+	}>;
 }
 ```
 
