@@ -119,6 +119,7 @@ interface Request {
 	title: string;
 	description: string;
 	image: File;
+        resources: Array<string>;
 }
 ```
 
@@ -128,6 +129,7 @@ interface ResponseOK {
 	title: string;
 	description: string;
 	imagePath: string;
+        resources: array<string>;
 	firstCardId: string | null;
 	authorNickname: string;
 	playerCount: number;
