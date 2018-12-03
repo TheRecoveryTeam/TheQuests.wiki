@@ -221,7 +221,7 @@ interface ResponseOK {
 }
 ```
 
-#### GET `/quest.detail`
+#### GET `/quest.get`
 
 > query params
 
@@ -241,6 +241,10 @@ interface ResponseOK {
 	authorNickname: string | null;
 	playerCount: number;
 	stage?: 'progress' | 'end';
+	resources: Array<{
+		answer: string;
+		value: number;
+	}>;
 }
 ```
 
