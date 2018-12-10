@@ -84,6 +84,13 @@ interface UserLoginReponseSuccess {
 	token: string;
 }
 
+#### POST `/user.check_auth`
+
+> Передается токен в HTTP-заголовке
+
+* В случае, если ОК возвращается 201 :green_apple:
+* Если не ОК, возвращается 401 :apple:
+
 // Интерфейс ошибок
 interface UserLoginResponse400 {
 	// Если неверный логин или пароль
