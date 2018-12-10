@@ -84,6 +84,12 @@ interface UserLoginReponseSuccess {
 	token: string;
 }
 
+// Интерфейс ошибок
+interface UserLoginResponse400 {
+	// Если неверный логин или пароль
+	passwordError?: 'INCRORRECT_CREDENTIALS';
+}
+
 ```
 
 #### GET `/user.check_auth`
@@ -93,13 +99,6 @@ interface UserLoginReponseSuccess {
 * В случае, если ОК возвращается 201 :green_apple:
 * Если не ОК, возвращается 401 :apple:
 
-// Интерфейс ошибок
-interface UserLoginResponse400 {
-	// Если неверный логин или пароль
-	passwordError?: 'INCRORRECT_CREDENTIALS';
-}
-
-```
 
 #### POST `/user.logout`
 
