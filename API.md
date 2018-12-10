@@ -84,6 +84,8 @@ interface UserLoginReponseSuccess {
 	token: string;
 }
 
+```
+
 #### GET `/user.check_auth`
 
 > Передается токен в HTTP-заголовке
