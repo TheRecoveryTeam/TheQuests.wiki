@@ -113,6 +113,14 @@ interface UserLoginResponse400 {
 
 ```
 
+#### GET `/user.check_auth`
+
+> Передается токен в HTTP-заголовке
+
+* В случае, если ОК возвращается 201 :green_apple:
+* Если не ОК, возвращается 401 :apple:
+
+
 #### POST `/user.logout`
 
 ##### Requst Empty
@@ -242,7 +250,7 @@ interface ResponseOK {
 }
 ```
 
-#### GET `/quest.detail`
+#### GET `/quest.get`
 
 > query params
 
@@ -262,6 +270,10 @@ interface ResponseOK {
 	authorNickname: string | null;
 	playerCount: number;
 	stage?: 'progress' | 'end';
+	resources: Array<{
+		answer: string;
+		value: number;
+	}>;
 }
 ```
 
