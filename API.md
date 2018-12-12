@@ -105,7 +105,6 @@ interface Request {
 
 interface Response {
 	id: string;
-	email?: string;
 	nickname: string;
 	token: string;
 	avatarPath?: string;
