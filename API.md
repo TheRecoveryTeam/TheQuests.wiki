@@ -80,7 +80,7 @@ interface UserLoginRequest {
 
 interface UserLoginReponseSuccess {
 	id: string;
-	email?: string;
+	email: string;
 	nickname: string;
 	token: string;
 	avatarPath?: string;
