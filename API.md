@@ -43,25 +43,6 @@ interface UserCreateResponse400 {
 }
 ```
 
-#### GET `/user.login_oauth2`
-
-
-```typescript
-// Изначально то, что приходит после редиректа
-interface Request {
-	code: string;
-}
-
-interface Response {
-	id: string;
-	email?: string;
-	nickname: string;
-	token: string;
-	avatarPath?: string;
-}
-
-```
-
 
 #### GET `/user.find_email`
 
@@ -113,13 +94,24 @@ interface UserLoginResponse400 {
 
 ```
 
-#### GET `/user.check_auth`
+#### GET `/user.login_oauth2`
 
-> Передается токен в HTTP-заголовке
 
-* В случае, если ОК возвращается 201 :green_apple:
-* Если не ОК, возвращается 401 :apple:
+```typescript
+// Изначально то, что приходит после редиректа
+interface Request {
+	code: string;
+}
 
+interface Response {
+	id: string;
+	email?: string;
+	nickname: string;
+	token: string;
+	avatarPath?: string;
+}
+
+```
 
 #### POST `/user.logout`
 
@@ -250,7 +242,7 @@ interface ResponseOK {
 }
 ```
 
-#### GET `/quest.get`
+#### GET `/quest.detail`
 
 > query params
 
@@ -270,10 +262,6 @@ interface ResponseOK {
 	authorNickname: string | null;
 	playerCount: number;
 	stage?: 'progress' | 'end';
-	resources: Array<{
-		answer: string;
-		value: number;
-	}>;
 }
 ```
 
