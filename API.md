@@ -43,6 +43,26 @@ interface UserCreateResponse400 {
 }
 ```
 
+#### GET `/user.login_oauth2`
+
+
+```typescript
+// Изначально то, что приходит после редиректа
+interface Request {
+	code: string;
+}
+
+interface Response {
+	id: string;
+	email?: string;
+	nickname: string;
+	token: string;
+	avatarPath?: string;
+}
+
+```
+
+
 #### GET `/user.find_email`
 
 > query params
@@ -79,9 +99,10 @@ interface UserLoginRequest {
 
 interface UserLoginReponseSuccess {
 	id: string;
-	email: string;
+	email?: string;
 	nickname: string;
 	token: string;
+	avatarPath?: string;
 }
 
 // Интерфейс ошибок
